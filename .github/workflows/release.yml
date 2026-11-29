@@ -76,14 +76,13 @@ jobs:
           if "$BT/apksigner" verify --print-certs "$APK" | grep -q 'DEBUG'; then exit 1; fi
           if "$BT/aapt" dump permissions "$APK" | grep -q 'uses-permission'; then exit 1; fi
           cp "$APK" "jumpa-v${VER}.apk"
-          sha256sum "jumpa-v${VER}.apk" | tee "jumpa-v${VER}.apk.sha256"
+          sha256sum "jumpa-v${VER}.apk"   # logged only; no sidecar asset, GitHub's asset digest is the checksum
       - name: Upload candidate APK for the byte check
         uses: actions/upload-artifact@v4
         with:
           name: candidate-apk
           path: |
             jumpa-v${{ steps.v.outputs.version }}.apk
-            jumpa-v${{ steps.v.outputs.version }}.apk.sha256
           retention-days: 1
 
   candidate-bytes:
@@ -107,15 +106,15 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           VER="${{ needs.release.outputs.version }}"
-          cp "dist/jumpa-v${VER}.apk" "dist/jumpa-v${VER}.apk.sha256" .
+          cp "dist/jumpa-v${VER}.apk" .
           cat > notes.md <<NOTES
           jumpa ${VER}: a private relationship notebook. People carry dated company and organization history (empty end date means current), dated notes, and promises with optional due dates. Link a phone contact through the system picker without giving jumpa your address book: zero Android permissions, read-only, jumpa never edits phone contacts. Demo mode ships fictional people so the app can be shown without exposing anyone real. Everything stays on the phone: no network, no accounts, no sync.
 
           Prototype limits are in the README: the picker's read grant is temporary, dates are loose text, and there is no backup or export yet.
 
-          SHA-256 of the APK is in the attached .sha256 file.
+          GitHub shows the APK's SHA-256 on the release asset.
           NOTES
-          gh release create "v${VER}" "jumpa-v${VER}.apk" "jumpa-v${VER}.apk.sha256" \
+          gh release create "v${VER}" "jumpa-v${VER}.apk" \
             --title "jumpa ${VER}" --notes-file notes.md --prerelease --target "${GITHUB_SHA}"
 
   verify:
