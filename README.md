@@ -44,6 +44,10 @@ data). Source: `web/`; logic tests: `node tests/web-core.test.js`.
 - Prototype UX: screens and gestures follow the family rules (whole-screen
   list, archive-not-delete) but are still first-pass.
 
+## Roadmap (not built)
+
+- **Quick-shortcut pill (idea).** While jumpa is running, a status-bar pill (an Android 16 Live Update, degrading to a normal notification below Android 16) as a quick shortcut back into the app - handy for demos - with a setting to turn it off. From the [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/) note. Nothing built.
+
 ## Privacy
 
 No network code, no accounts, no permissions, no analytics. Everything lives
