@@ -6,10 +6,10 @@ your phone's contact app forgets - which company they work at now, which
 ones came before, which organization they represent, what you talked about
 last time, and what you promised them.
 
-The roadmap is the [Roadmap (not built)](#roadmap-not-built): one line per item, each pointing at its issue.
-
 GPL-3.0. Package `com.vanipy.jumpa`. Signed APKs with SHA-256 sidecars are
 on the [releases page](https://github.com/irvan-putra/jumpa/releases).
+
+The roadmap is the [Roadmap (not built)](#roadmap-not-built): one line per item, each pointing at its issue.
 
 ## What it does today (v0.1.1, prototype)
 
