@@ -163,6 +163,10 @@ public class MainActivityTest {
         Views.click(activity, "archive");
         assertTrue("the archive view does", Views.hasText(activity, "Nadia"));
         assertEquals("active", Views.text(activity, "active").getText().toString());
+
+        Views.click(activity, "active");
+        assertFalse("and back to the active people", Views.hasText(activity, "Nadia"));
+        assertEquals("archive", Views.text(activity, "archive").getText().toString());
     }
 
     @Test
@@ -225,6 +229,7 @@ public class MainActivityTest {
         AlertDialog dialog = (AlertDialog) ShadowAlertDialog.getLatestDialog();
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
 
         assertTrue(new Store(ctx).load().isEmpty());
         assertTrue(Views.hasText(activity, "no people yet - tap + person"));

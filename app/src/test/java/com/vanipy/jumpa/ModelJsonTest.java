@@ -192,4 +192,19 @@ public class ModelJsonTest {
         assertFalse(back.archived);
         assertEquals(0L, back.updated);
     }
+
+    @Test
+    public void aLaterStartWinsWhenItIsFurtherDownTheList() {
+        Model.Person p = new Model.Person();
+        Model.Affiliation older = new Model.Affiliation();
+        older.org = "CV Kreatif";
+        older.start = "2023";
+        Model.Affiliation newer = new Model.Affiliation();
+        newer.org = "PT Maju Bersama";
+        newer.start = "2024";
+        p.affiliations.add(older);
+        p.affiliations.add(newer);
+
+        assertEquals("PT Maju Bersama", p.currentAffiliation().org);
+    }
 }

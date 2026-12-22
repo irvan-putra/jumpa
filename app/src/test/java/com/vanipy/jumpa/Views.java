@@ -64,6 +64,21 @@ final class Views {
         return parent;
     }
 
+    static android.widget.EditText editTextByDescription(View root, String label) {
+        for (android.widget.EditText e : all(root, android.widget.EditText.class)) {
+            if (label.contentEquals(e.getContentDescription())) return e;
+        }
+        throw new AssertionError("no field described as '" + label + "'");
+    }
+
+    /** The screen's status line: the only selectable text on these pages. */
+    static TextView status(Activity activity) {
+        for (TextView t : all(activity.findViewById(android.R.id.content), TextView.class)) {
+            if (t.isTextSelectable()) return t;
+        }
+        throw new AssertionError("no status line on screen");
+    }
+
     static android.widget.EditText editTextByHint(View root, String hint) {
         for (android.widget.EditText e : all(root, android.widget.EditText.class)) {
             if (hint.contentEquals(e.getHint())) return e;
