@@ -54,12 +54,23 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // Robolectric defines the app's classes in its own sandbox classloader, which reports no
+            // source location; without this every class a Robolectric test exercises is measured as
+            // if it never ran. jdk.internal.* is out because the JDK's loader is not this app's code.
+            all {
+                it.extensions.configure<org.gradle.testing.jacoco.plugins.JacocoTaskExtension> {
+                    setIncludeNoLocationClasses(true)
+                    setExcludes(listOf("jdk.internal.*"))
+                }
+            }
         }
     }
 }
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    // Local-only JVM tests (Robolectric); never shipped in the APK.
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }
 
 // ---- coverage ------------------------------------------------------------------------------
