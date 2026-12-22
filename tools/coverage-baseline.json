@@ -1,0 +1,45 @@
+{
+ "totals": {
+  "instructions": 3477,
+  "branches": 260,
+  "functions": 85,
+  "lines": 719
+ },
+ "files": {
+  "instructions": {
+   "com/vanipy/jumpa/Encounter.java": 106,
+   "com/vanipy/jumpa/EncounterActivity.java": 548,
+   "com/vanipy/jumpa/MainActivity.java": 460,
+   "com/vanipy/jumpa/Model.java": 700,
+   "com/vanipy/jumpa/PersonActivity.java": 980,
+   "com/vanipy/jumpa/Store.java": 488,
+   "com/vanipy/jumpa/Ui.java": 195
+  },
+  "branches": {
+   "com/vanipy/jumpa/Encounter.java": 30,
+   "com/vanipy/jumpa/EncounterActivity.java": 36,
+   "com/vanipy/jumpa/MainActivity.java": 38,
+   "com/vanipy/jumpa/Model.java": 78,
+   "com/vanipy/jumpa/PersonActivity.java": 46,
+   "com/vanipy/jumpa/Store.java": 32
+  },
+  "functions": {
+   "com/vanipy/jumpa/Encounter.java": 3,
+   "com/vanipy/jumpa/EncounterActivity.java": 11,
+   "com/vanipy/jumpa/MainActivity.java": 11,
+   "com/vanipy/jumpa/Model.java": 15,
+   "com/vanipy/jumpa/PersonActivity.java": 26,
+   "com/vanipy/jumpa/Store.java": 12,
+   "com/vanipy/jumpa/Ui.java": 7
+  },
+  "lines": {
+   "com/vanipy/jumpa/Encounter.java": 15,
+   "com/vanipy/jumpa/EncounterActivity.java": 96,
+   "com/vanipy/jumpa/MainActivity.java": 105,
+   "com/vanipy/jumpa/Model.java": 123,
+   "com/vanipy/jumpa/PersonActivity.java": 231,
+   "com/vanipy/jumpa/Store.java": 107,
+   "com/vanipy/jumpa/Ui.java": 42
+  }
+ }
+}
