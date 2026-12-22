@@ -167,6 +167,22 @@ public class EncounterActivityTest {
         assertTrue(((TextView) dialog().findViewById(android.R.id.message)).getText().toString()
                 .startsWith("Could not read demo people."));
         assertFalse(Views.hasText(activity, "Save to demo people"));
+
+        dialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+
+        assertTrue("closing the refusal closes the screen", activity.isFinishing());
+    }
+
+    @Test
+    public void cancellingTheUnreadableDemoRefusalAlsoClosesTheScreen() throws Exception {
+        assertTrue("a directory where the file goes", demo.mkdirs());
+        ActivityController<EncounterActivity> controller = start(GOOD);
+
+        dialog().cancel();
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+
+        assertTrue(controller.get().isFinishing());
     }
 
     @Test
@@ -213,6 +229,11 @@ public class EncounterActivityTest {
         assertTrue(people.get(0).notes.get(0).text.contains("not proof of attendance"));
         assertEquals(Encounter.ID, people.get(0).encounterIds.get(0));
         assertNotNull("and the saved dialog is up", dialog());
+
+        dialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+
+        assertTrue("closing it closes the screen", activity.isFinishing());
     }
 
     @Test

@@ -1,6 +1,8 @@
 package com.vanipy.jumpa;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -28,10 +30,21 @@ public final class Model {
         return UUID.randomUUID().toString();
     }
 
-    /** True when text is empty or matches YYYY or YYYY-MM. */
+    /**
+     * True when text is empty, or a year, a year and month, or a whole date: YYYY, YYYY-MM or
+     * YYYY-MM-DD. The whole date is here because the app writes one itself ({@link #today()}), so a
+     * date the app produced has to be a date the app takes. A day that does not exist is refused.
+     */
     public static boolean dateOk(String text) {
         if (text == null || text.isEmpty()) return true;
-        return text.matches("\\d{4}(-(0[1-9]|1[0-2]))?");
+        if (text.matches("\\d{4}") || text.matches("\\d{4}-(0[1-9]|1[0-2])")) return true;
+        if (!text.matches("\\d{4}-(0[1-9]|1[0-2])-\\d{2}")) return false;
+        try {
+            LocalDate.parse(text);
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
     }
 
     public static final class Affiliation {

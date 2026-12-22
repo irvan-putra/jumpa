@@ -26,13 +26,42 @@ public class ModelJsonTest {
     public void todayIsADateTheFieldsAccept() {
         String today = Model.today();
 
-        assertTrue("a date the year-and-month fields take", Model.dateOk(today.substring(0, 7)));
+        assertTrue("and a date the date fields take back", Model.dateOk(today));
         assertTrue(today.matches("\\d{4}-\\d{2}-\\d{2}"));
     }
 
     @Test
     public void aNewIdIsAUuid() {
         assertTrue(Model.newId().matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"));
+    }
+
+    @Test
+    public void aWholeDateIsADateTheAppTakes() {
+        // The app writes a note's date with Model.today(), which is YYYY-MM-DD. A field that checks
+        // dates has to take back what the app writes.
+        assertTrue("a whole date", Model.dateOk("2026-12-22"));
+        assertTrue("the app's own today", Model.dateOk(Model.today()));
+    }
+
+    @Test
+    public void aDayThatDoesNotExistIsNotADate() {
+        assertFalse(Model.dateOk("2026-02-31"));
+        assertFalse(Model.dateOk("2026-06-31"));
+        assertFalse(Model.dateOk("2026-13-01"));
+    }
+
+    @Test
+    public void theCoarseShapesStillWork() {
+        assertTrue(Model.dateOk("2026"));
+        assertTrue(Model.dateOk("2026-12"));
+    }
+
+    @Test
+    public void aShapeThatIsNotADateIsRefused() {
+        assertFalse(Model.dateOk("2026-6"));
+        assertFalse(Model.dateOk("2026-12-2"));
+        assertFalse(Model.dateOk("22-12-2026"));
+        assertFalse(Model.dateOk("December 2026"));
     }
 
     @Test
