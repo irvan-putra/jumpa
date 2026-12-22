@@ -163,4 +163,27 @@ public class StoreTest {
         assertSame(p, Store.find(people, "abc"));
         assertNull(Store.find(people, "missing"));
     }
+
+    @Test
+    public void aFileWithNoPeopleArrayReadsAsEmpty() throws Exception {
+        Store store = new Store(ctx);
+        store.setDemoMode(false);
+        try (FileOutputStream out = new FileOutputStream(realFile())) {
+            out.write("{\"version\":1}".getBytes(StandardCharsets.UTF_8));
+        }
+
+        assertTrue("no people key, no people", store.load().isEmpty());
+    }
+
+    @Test
+    public void savingRealPeopleDoesNotMarkTheDemoSetSeeded() {
+        Store store = new Store(ctx);
+        store.setDemoMode(false);
+
+        store.save(new ArrayList<>());
+
+        assertFalse(
+                "the demo seed is only recorded when the demo set is written",
+                ctx.getSharedPreferences("jumpa", Context.MODE_PRIVATE).getBoolean("demoSeeded", false));
+    }
 }

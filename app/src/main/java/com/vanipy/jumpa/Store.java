@@ -4,8 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,15 +69,11 @@ public final class Store {
     private List<Model.Person> readExisting() {
         File f = file();
         if (!f.exists()) return new ArrayList<>();
-        try (FileInputStream in = new FileInputStream(f)) {
-            byte[] buf = new byte[(int) f.length()];
-            int off = 0;
-            while (off < buf.length) {
-                int n = in.read(buf, off, buf.length - off);
-                if (n < 0) break;
-                off += n;
-            }
-            JSONObject root = new JSONObject(new String(buf, 0, off, StandardCharsets.UTF_8));
+        try {
+            // The whole file in one call. The loop this replaces sized a buffer from the file's
+            // length and then read into it, with an end-of-file branch nothing on the device reaches.
+            byte[] buf = Files.readAllBytes(f.toPath());
+            JSONObject root = new JSONObject(new String(buf, StandardCharsets.UTF_8));
             JSONArray arr = root.optJSONArray("people");
             List<Model.Person> out = new ArrayList<>();
             if (arr != null) {

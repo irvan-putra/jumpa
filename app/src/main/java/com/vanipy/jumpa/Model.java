@@ -17,6 +17,9 @@ import org.json.JSONObject;
  */
 public final class Model {
 
+    private Model() {
+    }
+
     public static String today() {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
