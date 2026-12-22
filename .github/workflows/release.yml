@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   consistency:
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@9afcbc10117b0657f14e8b76c4014206d871c1df
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@1a18c4b9a17e31b7cc401df7e9f58b6e2450f012
     with:
       app: jumpa
       published: false
@@ -87,7 +87,7 @@ jobs:
 
   candidate-bytes:
     needs: release
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@9afcbc10117b0657f14e8b76c4014206d871c1df
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@1a18c4b9a17e31b7cc401df7e9f58b6e2450f012
     with:
       app: jumpa
       published: false
@@ -119,7 +119,7 @@ jobs:
 
   verify:
     needs: publish
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@9afcbc10117b0657f14e8b76c4014206d871c1df
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@1a18c4b9a17e31b7cc401df7e9f58b6e2450f012
     with:
       app: jumpa
       published: true
