@@ -47,4 +47,14 @@ public class EncounterTest {
         people.add(p);
         assertFalse(Encounter.alreadySaved(people));
     }
+
+    @Test public void aMissingFieldIsRefusedRatherThanThrown() {
+        assertNotNull(Encounter.validate(null, "", "", ""));
+        assertNotNull(Encounter.validate("Demo", null, "", ""));
+        assertNotNull(Encounter.validate("Demo", "", "", null));
+        assertNotNull(Encounter.validate("Demo", "", null, ""));
+    }
+    @Test public void aDateLongerThanADateIsRefused() {
+        assertNotNull(Encounter.validate("Demo", "", "2026-11-20T09:00", ""));
+    }
 }

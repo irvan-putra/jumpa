@@ -226,9 +226,9 @@ public class PersonActivity extends Activity {
         EditText kind = new EditText(this);
         kind.setHint("kind: employer, client, community... (optional)");
         EditText start = new EditText(this);
-        start.setHint("start, YYYY or YYYY-MM (optional)");
+        start.setHint("start, YYYY, YYYY-MM or YYYY-MM-DD (optional)");
         EditText end = new EditText(this);
-        end.setHint("end, YYYY or YYYY-MM (empty = current)");
+        end.setHint("end, YYYY, YYYY-MM or YYYY-MM-DD (empty = current)");
         form.addView(org);
         form.addView(role);
         form.addView(kind);
@@ -246,7 +246,7 @@ public class PersonActivity extends Activity {
                         return;
                     }
                     if (!Model.dateOk(startText) || !Model.dateOk(endText)) {
-                        Toast.makeText(this, "dates look like 2024 or 2024-06", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "dates look like 2024, 2024-06 or 2024-06-14", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     Model.Affiliation a = new Model.Affiliation();
@@ -292,7 +292,7 @@ public class PersonActivity extends Activity {
         EditText text = new EditText(this);
         text.setHint("what did you promise?");
         EditText due = new EditText(this);
-        due.setHint("due, YYYY or YYYY-MM (optional)");
+        due.setHint("due, YYYY, YYYY-MM or YYYY-MM-DD (optional)");
         form.addView(text);
         form.addView(due);
         new AlertDialog.Builder(this)
@@ -303,7 +303,7 @@ public class PersonActivity extends Activity {
                     String dueText = due.getText().toString().trim();
                     if (body.isEmpty()) return;
                     if (!Model.dateOk(dueText)) {
-                        Toast.makeText(this, "due looks like 2026 or 2026-12", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "due looks like 2026, 2026-12 or 2026-12-31", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     Model.Promise pr = new Model.Promise();

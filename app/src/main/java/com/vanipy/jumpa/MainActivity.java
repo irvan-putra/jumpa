@@ -31,7 +31,9 @@ public class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView add = Ui.button(this, "+ person");
         add.setOnClickListener(v -> addPerson());
-        TextView more = Ui.button(this, showArchived ? "active" : "archive");
+        // The list opens on the active people, so this button starts on the word that takes you
+        // to the archive. Its own clicks keep the two words in step after that.
+        TextView more = Ui.button(this, "archive");
         more.setOnClickListener(v -> {
             showArchived = !showArchived;
             more.setText(showArchived ? "active" : "archive");
