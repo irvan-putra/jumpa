@@ -62,6 +62,20 @@ android {
                     setIncludeNoLocationClasses(true)
                     setExcludes(listOf("jdk.internal.*"))
                 }
+                // Use Google's Maven Central mirror for Robolectric's runtime framework download.
+                it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
+                // A bundle built from resolved artifacts makes these tests work without a network.
+                val bundle = project.findProperty("robolectricBundleDir") as String?
+                if (bundle != null) {
+                    it.systemProperty(
+                        "robolectric.dependency.dir",
+                        rootProject.file(bundle).absolutePath,
+                    )
+                }
             }
         }
     }
