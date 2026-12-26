@@ -35,10 +35,14 @@ jobs:
       # this workflow; the run fails when any of them drops, when a file sits at zero, when a
       # measure is not fully covered, or when coverage rose without the baseline following in the
       # same change.
-      - name: Coverage report and gate
-        run: |
-          ./gradlew --no-daemon jacocoTestReport
-          python3 tools/coverage-gate.py
+      # The report, then the gate, each judging what it found: a failing test run used
+      # to take the report with it, so there was nothing to record and nothing to judge.
+      - name: The JaCoCo report, whatever the tests did
+        if: always()
+        run: ./gradlew --no-daemon jacocoTestReport
+      - name: Coverage gate
+        if: always()
+        run: python3 tools/coverage-gate.py
       - name: Debug APK
         run: ./gradlew --no-daemon assembleDebug
       - name: Upload debug APK
