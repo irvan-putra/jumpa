@@ -38,7 +38,7 @@ jobs:
       - name: Coverage report and gate
         run: |
           ./gradlew --no-daemon jacocoTestReport
-          python3 tools/coverage-ratchet.py
+          python3 tools/coverage-gate.py
       - name: Debug APK
         run: ./gradlew --no-daemon assembleDebug
       - name: Upload debug APK
