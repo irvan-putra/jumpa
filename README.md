@@ -49,6 +49,11 @@ data). Source: `web/`; logic tests: `node tests/web-core.test.js`.
 ## Roadmap (not built)
 
 - **Quick-shortcut pill (idea).** While jumpa is running, a status-bar pill (an Android 16 Live Update, degrading to a normal notification below Android 16) as a quick shortcut back into the app - handy for demos - with a setting to turn it off. From the [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/) note. Nothing built. Tracked as issue #2.
+- **A browser check before the site deploys, and what it covers (built, one proof missing).**
+  `tools/bombadil_check.py` serves the site on loopback and runs bombadil against it, so a page whose
+  script throws cannot ship. `tools/coverage.mjs` drives the list in headless Chrome and prints the
+  ranges V8 executed in `web/app.js` and `web/core.js` (77/142). The gate that reads the figure, and a
+  green CI run carrying the check, are not seen yet. Tracked as issue #6.
 
 - [#6 Drive the site in a real browser before it deploys](https://github.com/irvan-putra/jumpa/issues/6)
 
