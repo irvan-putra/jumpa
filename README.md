@@ -56,6 +56,7 @@ data). Source: `web/`; logic tests: `node tests/web-core.test.js`.
   green CI run carrying the check, are not seen yet. Tracked as issue #6.
 
 - [#6 Drive the site in a real browser before it deploys](https://github.com/irvan-putra/jumpa/issues/6)
+- [#7 Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/jumpa/issues/7)
 
 ## Privacy
 
