@@ -54,9 +54,11 @@ data). Source: `web/`; logic tests: `node tests/web-core.test.js`.
   script throws cannot ship. `tools/coverage.mjs` drives the list in headless Chrome and prints the
   ranges V8 executed in `web/app.js` and `web/core.js` (77/142). The gate that reads the figure, and a
   green CI run carrying the check, are not seen yet. Tracked as issue #6.
+- **Who you have not given time to (idea).** A view of people sorted by the most recent dated thing about them, so the ones you have not written about in a year come to the top, built from the dates jumpa already keeps. No notification, no contact read, no internet. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#give-friends-and-family-our-best-hours) page. Nothing built. Tracked as issue #8.
 
 - [#6 Drive the site in a real browser before it deploys](https://github.com/irvan-putra/jumpa/issues/6)
 - [#7 Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/jumpa/issues/7)
+- [#8 Who you have not given time to: a view from the dates jumpa already keeps](https://github.com/irvan-putra/jumpa/issues/8)
 
 ## Privacy
 
