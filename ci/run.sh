@@ -5,6 +5,15 @@ mkdir -p ci/shots
 VER=$(sed -n 's/^val appVersionName = "\(.*\)"/\1/p' app/build.gradle.kts)
 APK="app/build/outputs/apk/debug/jumpa-v${VER}-debug.apk"
 test -f "$APK"
+# The emulator is ready when the device says it finished booting, not when the runner starts it.
+# The action's own boot check can answer "device offline" while the device is still starting - run
+# 52943239903 failed exactly there, twice - so this waits for the device and then for the flag.
+adb wait-for-device
+for _ in $(seq 1 120); do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+  sleep 2
+done
+test "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1"
 adb install -r "$APK"
 # seed one fictional contact so the system picker has something to pick.
 # toybox prints nothing on a successful insert, so the id is queried after.
