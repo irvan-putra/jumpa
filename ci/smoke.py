@@ -152,9 +152,14 @@ def type_text(s):
             adb("shell", "input", "keyevent", "--longpress", "KEYCODE_CTRL_LEFT", "KEYCODE_A")
             adb("shell", "input", "keyevent", "KEYCODE_DEL")
         adb("shell", "input", "text", s.replace(" ", "%s"))
-        time.sleep(1)
-        if any(n.get("class") == "android.widget.EditText" and n.get("text") == s for n in nodes()):
-            return
+        # `input text` injects key events and returns before the field has taken all of them, so
+        # the read waits for the field instead of sleeping once: on a loaded runner the three
+        # attempts at a fixed second each read a half-typed field (run 52990815442).
+        for _ in range(20):
+            if any(n.get("class") == "android.widget.EditText" and n.get("text") == s
+                   for n in nodes()):
+                return
+            time.sleep(0.5)
     raise AssertionError("text input did not match the intended synthetic fixture")
 
 
