@@ -23,7 +23,24 @@ def shot(name):
     open(f"{OUT}/{name}.png", "wb").write(data)
 
 
+def settle(seconds=10):
+    # uiautomator refuses to dump while the screen keeps changing: it gives up
+    # with "could not get idle state" and writes no XML. Two identical frames
+    # in a row mean the window has stopped moving, so the dump has a still
+    # screen to read. A loaded runner is the case this exists for; a still
+    # screen costs one extra screenshot.
+    last = None
+    for _ in range(seconds):
+        frame = adb("exec-out", "screencap", "-p").stdout
+        if frame and frame == last:
+            return True
+        last = frame
+        time.sleep(1)
+    return False
+
+
 def nodes():
+    settle()
     last = ""
     for attempt in range(15):
         adb("shell", "rm", "-f", "/sdcard/ui.xml")
@@ -45,9 +62,12 @@ def nodes():
         except ET.ParseError:
             last = repr(xml) + dump.stdout.decode("utf-8", "replace") + dump.stderr.decode("utf-8", "replace")
             time.sleep(2)
-    open(f"{OUT}/ui-dump-failure.txt", "w").write(last)
+    focus = adb("shell", "dumpsys", "window", "displays").stdout.decode("utf-8", "replace")
+    focus = "\n".join(l for l in focus.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l)
+    open(f"{OUT}/ui-dump-failure.txt", "w").write(last + "\n\n--- focused window ---\n" + focus)
     shot("FAILED-ui-dump")
-    raise RuntimeError("No valid UIAutomator XML; raw diagnostic saved")
+    raise RuntimeError("No valid UIAutomator XML after 15 attempts; raw dump, focused window "
+                       "and a screenshot are saved in ci/shots")
 
 
 def center(b):
