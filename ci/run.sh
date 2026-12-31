@@ -14,6 +14,13 @@ for _ in $(seq 1 120); do
   sleep 2
 done
 test "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1"
+# Keep the display awake for the whole run. When the screen sleeps, uiautomator answers
+# "ERROR: null root node returned by UiTestAutomationBridge" and writes no XML, and every read
+# of the screen fails: run 52989469456 got through fourteen screenshots and then died that way,
+# with mCurrentFocus=null and the launcher as the focused app.
+adb shell svc power stayon true
+adb shell settings put system screen_off_timeout 2147483647
+adb shell input keyevent KEYCODE_WAKEUP
 adb install -r "$APK"
 # seed one fictional contact so the system picker has something to pick.
 # toybox prints nothing on a successful insert, so the id is queried after.

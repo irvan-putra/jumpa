@@ -61,6 +61,11 @@ def nodes():
             return result
         except ET.ParseError:
             last = repr(xml) + dump.stdout.decode("utf-8", "replace") + dump.stderr.decode("utf-8", "replace")
+            # A sleeping display makes the bridge return a null root node and no XML at all.
+            # Wake it and read again: the screen state is the fault, not the assertion.
+            if "null root node" in last or "No such file" in last:
+                adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
+                adb("shell", "svc", "power", "stayon", "true")
             time.sleep(2)
     focus = adb("shell", "dumpsys", "window", "displays").stdout.decode("utf-8", "replace")
     focus = "\n".join(l for l in focus.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l)
