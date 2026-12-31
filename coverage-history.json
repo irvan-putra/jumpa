@@ -616,6 +616,24 @@
    "lines_total": 719,
    "commit": "dc85e25bebf534ae4e793dc39c4a5f2cbdd6e6de",
    "tree": "53495680bacf5db57e32800fa6148fa4cb668013"
+  },
+  {
+   "run_id": "53022726089",
+   "run_at": "2026-12-31T19:34:17Z",
+   "statements": 100.0,
+   "statements_covered": 3477,
+   "statements_total": 3477,
+   "branches": 100.0,
+   "branches_covered": 260,
+   "branches_total": 260,
+   "functions": 100.0,
+   "functions_covered": 85,
+   "functions_total": 85,
+   "lines": 100.0,
+   "lines_covered": 719,
+   "lines_total": 719,
+   "commit": "a76114b76631d7ff593fa0b79c2dc0d40df19b93",
+   "tree": "7731f9e2483696a90b70f3175971e3a312c8920e"
   }
  ]
 }
