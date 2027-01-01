@@ -52,7 +52,6 @@ data). Source: `web/`; logic tests: `node tests/web-core.test.js`.
 - **A browser check before the site deploys, and what it covers (built).** `tools/bombadil_check.py` serves the site on loopback and runs bombadil against it, so a page whose script throws cannot ship. `tools/coverage.mjs` drives the list in headless Chrome and prints the ranges V8 executed in `web/app.js` and `web/core.js` (77/142).
 - **Who you have not given time to (idea).** A view of people sorted by the most recent dated thing about them, so the ones you have not written about in a year come to the top, built from the dates jumpa already keeps. No notification, no contact read, no internet. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#give-friends-and-family-our-best-hours) page. Nothing built. Tracked as issue #8.
 
-- [#7 Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/jumpa/issues/7)
 - [#8 Who you have not given time to: a view from the dates jumpa already keeps](https://github.com/irvan-putra/jumpa/issues/8)
 
 ## Privacy
